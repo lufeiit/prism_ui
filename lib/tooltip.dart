@@ -28,6 +28,11 @@ class Tooltip extends StatelessWidget {
     if (message.isEmpty) {
       return child;
     }
+    // OverlayPortal 的 LookupBoundary 内找不到 Overlay 时（例如按钮被提升到
+    // route Overlay 之外），RawTooltip 会直接抛红屏；不显示提示即可。
+    if (Overlay.maybeOf(context) == null) {
+      return child;
+    }
     return RawTooltip(
       semanticsTooltip: excludeFromSemantics ? null : message,
       tooltipBuilder: (context, animation) => FadeTransition(
